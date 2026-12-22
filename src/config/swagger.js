@@ -2,7 +2,7 @@ const swaggerDocument = {
   openapi: "3.0.0",
 
   info: {
-  title: "Full Stack REST API",
+  title: "Blog Posts REST API",
   version: "1.0.0",
   description:
     "REST API built with Node.js, Express and PostgreSQL featuring CRUD operations, relational database design, OpenAPI documentation, and automated tests."

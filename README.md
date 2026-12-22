@@ -1,4 +1,4 @@
-# Full Stack REST API
+# Blog Posts REST API
 
 A REST API for a blog with authors, posts, and comments. Built with Node.js, Express, and PostgreSQL, with interactive OpenAPI documentation and integration tests that run against a real database.
 
@@ -20,8 +20,8 @@ Node.js, Express 5, PostgreSQL, node-postgres (`pg`), Swagger UI, Jest, and Supe
 You need Node.js 20 or later and PostgreSQL.
 
 ```bash
-git clone https://github.com/katherine-vasquez/full-stack-rest-api.git
-cd full-stack-rest-api
+git clone https://github.com/katherine-vasquez/blog-posts-rest-api.git
+cd blog-posts-rest-api
 npm install
 cp .env.example .env
 ```

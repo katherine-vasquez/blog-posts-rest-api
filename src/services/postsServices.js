@@ -85,7 +85,7 @@ const createPost = async ({
       author_id,
       published
     )
-    VALUES ($1, $2, $3, $4)
+    VALUES ($1, $2, $3, COALESCE($4, FALSE))
     RETURNING *
     `,
     [
@@ -115,10 +115,10 @@ const updatePost = async (
     `
     UPDATE posts
     SET
-      title = $1,
-      content = $2,
-      author_id = $3,
-      published = $4
+      title = COALESCE($1, title),
+      content = COALESCE($2, content),
+      author_id = COALESCE($3, author_id),
+      published = COALESCE($4, published)
     WHERE id = $5
     RETURNING *
     `,

@@ -5,12 +5,12 @@ const swaggerDocument = {
   title: "Full Stack REST API",
   version: "1.0.0",
   description:
-    "REST API built with Node.js, Express and PostgreSQL featuring CRUD operations, relational database design, OpenAPI documentation, automated testing and cloud deployment."
+    "REST API built with Node.js, Express and PostgreSQL featuring CRUD operations, relational database design, OpenAPI documentation, and automated tests."
 },
 
   servers: [
     {
-      url: "https://proyectom2katherinevasquez-production.up.railway.app"
+      url: "/"
     }
   ],
 
@@ -22,17 +22,17 @@ const swaggerDocument = {
     "/authors": {
 
       get: {
-        summary: "Obtener todos los autores",
+        summary: "List all authors",
 
         responses: {
           200: {
-            description: "Lista de autores"
+            description: "List of authors"
           }
         }
       },
 
       post: {
-        summary: "Crear un autor",
+        summary: "Create an author",
 
         requestBody: {
           required: true,
@@ -40,9 +40,9 @@ const swaggerDocument = {
           content: {
             "application/json": {
               example: {
-                name: "Juan",
-                email: "juan@email.com",
-                bio: "Autor de prueba"
+                name: "Jane",
+                email: "jane@example.com",
+                bio: "Technical writer"
               }
             }
           }
@@ -50,7 +50,7 @@ const swaggerDocument = {
 
         responses: {
           201: {
-            description: "Autor creado"
+            description: "Author created"
           }
         }
       }
@@ -62,7 +62,7 @@ const swaggerDocument = {
     "/authors/{id}": {
 
       get: {
-        summary: "Obtener autor por ID",
+        summary: "Get an author by ID",
 
         parameters: [
           {
@@ -74,17 +74,17 @@ const swaggerDocument = {
 
         responses: {
           200: {
-            description: "Autor encontrado"
+            description: "Author found"
           },
 
           404: {
-            description: "Autor no encontrado"
+            description: "Author not found"
           }
         }
       },
 
       put: {
-        summary: "Actualizar autor por ID",
+        summary: "Update an author by ID",
 
         parameters: [
           {
@@ -100,9 +100,9 @@ const swaggerDocument = {
           content: {
             "application/json": {
               example: {
-                name: "Juan Actualizado",
-                email: "juanupdated@email.com",
-                bio: "Bio actualizada"
+                name: "Jane Updated",
+                email: "jane.updated@example.com",
+                bio: "Updated bio"
               }
             }
           }
@@ -110,17 +110,17 @@ const swaggerDocument = {
 
         responses: {
           200: {
-            description: "Autor actualizado"
+            description: "Author updated"
           },
 
           404: {
-            description: "Autor no encontrado"
+            description: "Author not found"
           }
         }
       },
 
       delete: {
-        summary: "Eliminar autor por ID",
+        summary: "Delete an author by ID",
 
         parameters: [
           {
@@ -132,11 +132,11 @@ const swaggerDocument = {
 
         responses: {
           204: {
-            description: "Autor eliminado"
+            description: "Author deleted"
           },
 
           404: {
-            description: "Autor no encontrado"
+            description: "Author not found"
           }
         }
       }
@@ -148,17 +148,17 @@ const swaggerDocument = {
     "/posts": {
 
       get: {
-        summary: "Obtener todos los posts",
+        summary: "List all posts",
 
         responses: {
           200: {
-            description: "Lista de posts"
+            description: "List of posts"
           }
         }
       },
 
       post: {
-        summary: "Crear un post",
+        summary: "Create a post",
 
         requestBody: {
           required: true,
@@ -166,8 +166,8 @@ const swaggerDocument = {
           content: {
             "application/json": {
               example: {
-                title: "Mi post",
-                content: "Contenido",
+                title: "My post",
+                content: "Content",
                 author_id: 2,
                 published: true
               }
@@ -177,7 +177,7 @@ const swaggerDocument = {
 
         responses: {
           201: {
-            description: "Post creado"
+            description: "Post created"
           }
         }
       }
@@ -189,7 +189,7 @@ const swaggerDocument = {
     "/posts/{id}": {
 
       get: {
-        summary: "Obtener post por ID",
+        summary: "Get a post by ID",
 
         parameters: [
           {
@@ -201,17 +201,17 @@ const swaggerDocument = {
 
         responses: {
           200: {
-            description: "Post encontrado"
+            description: "Post found"
           },
 
           404: {
-            description: "Post no encontrado"
+            description: "Post not found"
           }
         }
       },
 
       put: {
-        summary: "Actualizar post por ID",
+        summary: "Update a post by ID",
 
         parameters: [
           {
@@ -227,8 +227,8 @@ const swaggerDocument = {
           content: {
             "application/json": {
               example: {
-                title: "Post actualizado",
-                content: "Contenido actualizado",
+                title: "Post updated",
+                content: "Updated content",
                 author_id: 1,
                 published: false
               }
@@ -238,17 +238,17 @@ const swaggerDocument = {
 
         responses: {
           200: {
-            description: "Post actualizado"
+            description: "Post updated"
           },
 
           404: {
-            description: "Post no encontrado"
+            description: "Post not found"
           }
         }
       },
 
       delete: {
-        summary: "Eliminar post por ID",
+        summary: "Delete a post by ID",
 
         parameters: [
           {
@@ -260,11 +260,11 @@ const swaggerDocument = {
 
         responses: {
           204: {
-            description: "Post eliminado"
+            description: "Post deleted"
           },
 
           404: {
-            description: "Post no encontrado"
+            description: "Post not found"
           }
         }
       }
@@ -276,7 +276,7 @@ const swaggerDocument = {
     "/posts/author/{authorId}": {
 
       get: {
-        summary: "Obtener posts por author ID",
+        summary: "List an author's posts",
 
         parameters: [
           {
@@ -288,11 +288,11 @@ const swaggerDocument = {
 
         responses: {
           200: {
-            description: "Lista de posts del autor"
+            description: "List of the author's posts"
           },
 
           404: {
-            description: "Autor no encontrado"
+            description: "Author not found"
           }
         }
       }
@@ -304,17 +304,17 @@ const swaggerDocument = {
     "/comments": {
 
       get: {
-        summary: "Obtener todos los comentarios",
+        summary: "List all comments",
 
         responses: {
           200: {
-            description: "Lista de comentarios"
+            description: "List of comments"
           }
         }
       },
 
       post: {
-        summary: "Crear un comentario",
+        summary: "Create a comment",
 
         requestBody: {
           required: true,
@@ -324,7 +324,7 @@ const swaggerDocument = {
               example: {
                 post_id: 1,
                 author_id: 1,
-                content: "Excelente artículo"
+                content: "Great article"
               }
             }
           }
@@ -332,7 +332,7 @@ const swaggerDocument = {
 
         responses: {
           201: {
-            description: "Comentario creado"
+            description: "Comment created"
           }
         }
       }
@@ -344,7 +344,7 @@ const swaggerDocument = {
     "/comments/post/{postId}": {
 
       get: {
-        summary: "Obtener comentarios por post ID",
+        summary: "List a post's comments",
 
         parameters: [
           {
@@ -356,7 +356,7 @@ const swaggerDocument = {
 
         responses: {
           200: {
-            description: "Lista de comentarios del post"
+            description: "List of the post's comments"
           }
         }
       }

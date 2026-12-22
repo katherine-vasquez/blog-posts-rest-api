@@ -25,7 +25,7 @@ const getPostById = async (req, res, next) => {
 
     if (!post) {
       return res.status(404).json({
-        message: "Post no encontrado"
+        message: "Post not found"
       });
     }
 
@@ -62,11 +62,11 @@ const createPost = async (req, res, next) => {
       content,
       author_id,
       published
-    } = req.body;
+    } = req.body ?? {};
 
 if (!title || !content || !author_id) {
   return res.status(400).json({
-    message: "title, content y author_id son obligatorios"
+    message: "title, content and author_id are required"
   });
 }
 
@@ -96,7 +96,7 @@ const updatePost = async (req, res, next) => {
       content,
       author_id,
       published
-    } = req.body;
+    } = req.body ?? {};
 
     const updatedPost = await postsService.updatePost(
       id,
@@ -110,7 +110,7 @@ const updatePost = async (req, res, next) => {
 
     if (!updatedPost) {
       return res.status(404).json({
-        message: "Post no encontrado"
+        message: "Post not found"
       });
     }
 
@@ -132,7 +132,7 @@ const deletePost = async (req, res, next) => {
 
     if (!deletedPost) {
       return res.status(404).json({
-        message: "Post no encontrado"
+        message: "Post not found"
       });
     }
 

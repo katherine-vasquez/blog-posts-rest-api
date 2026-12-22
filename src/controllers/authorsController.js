@@ -17,7 +17,7 @@ const getAuthorById = async (req, res, next) => {
     const author = await authorsService.getAuthorById(id);
 
     if (!author) {
-      return res.status(404).json({ message: "Author no encontrado" });
+      return res.status(404).json({ message: "Author not found" });
     }
 
     res.status(200).json(author);
@@ -29,11 +29,11 @@ const getAuthorById = async (req, res, next) => {
 // POST /authors
 const createAuthor = async (req, res, next) => {
   try {
-    const { name, email, bio } = req.body;
+    const { name, email, bio } = req.body ?? {};
 
     if (!name || !email) {
       return res.status(400).json({
-        message: "Name y email son obligatorios"
+        message: "name and email are required"
       });
     }
 
@@ -46,12 +46,6 @@ const createAuthor = async (req, res, next) => {
     return res.status(201).json(newAuthor);
 
   } catch (error) {
-    // 🔴 manejo de email duplicado
-    if (error.code === "23505") {
-      return res.status(400).json({
-        message: "El email ya existe"
-      });
-    }
 
     next(error);
   }
@@ -61,7 +55,7 @@ const createAuthor = async (req, res, next) => {
 const updateAuthor = async (req, res, next) => {
   try {
     const { id } = req.params;
-    const { name, email, bio } = req.body;
+    const { name, email, bio } = req.body ?? {};
 
     const updatedAuthor = await authorsService.updateAuthor(id, {
       name,
@@ -70,7 +64,7 @@ const updateAuthor = async (req, res, next) => {
     });
 
     if (!updatedAuthor) {
-      return res.status(404).json({ message: "Author no encontrado" });
+      return res.status(404).json({ message: "Author not found" });
     }
 
     res.status(200).json(updatedAuthor);
@@ -86,7 +80,7 @@ const deleteAuthor = async (req, res, next) => {
     const deletedAuthor = await authorsService.deleteAuthor(id);
 
     if (!deletedAuthor) {
-      return res.status(404).json({ message: "Author no encontrado" });
+      return res.status(404).json({ message: "Author not found" });
     }
 
 return res.status(204).send();

@@ -29,11 +29,11 @@ const getCommentsByPost = async (req, res, next) => {
 // CREATE COMMENT
 const createComment = async (req, res, next) => {
   try {
-    const { post_id, author_id, content } = req.body;
+    const { post_id, author_id, content } = req.body ?? {};
 
     if (!post_id || !author_id || !content) {
       return res.status(400).json({
-        message: "post_id, author_id y content son obligatorios"
+        message: "post_id, author_id and content are required"
       });
     }
 

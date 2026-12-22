@@ -1,26 +1,26 @@
 INSERT INTO authors (name, email, bio) VALUES
 
- ('Ana García', 'ana@example.com', 'Desarrolladora full-stack apasionada por Node.js'),
+ ('Ana García', 'ana@example.com', 'Full stack developer who enjoys Node.js'),
 
- ('Carlos Ruiz', 'carlos@example.com', 'Escritor técnico especializado en bases de datos'),
+ ('Carlos Ruiz', 'carlos@example.com', 'Technical writer focused on databases'),
 
- ('María López', 'maria@example.com', 'Ingeniera de software con foco en APIs REST');
+ ('María López', 'maria@example.com', 'Software engineer focused on REST APIs');
 INSERT INTO posts (title, content, author_id, published) VALUES
 
- ('Introducción a Node.js', 'Node.js es un runtime de JavaScript...', 1, true),
+ ('Introduction to Node.js', 'Node.js is a JavaScript runtime...', 1, true),
 
- ('PostgreSQL vs MySQL', 'Ambas bases de datos tienen ventajas...', 2, true),
+ ('PostgreSQL vs MySQL', 'Both databases have advantages...', 2, true),
 
- ('APIs RESTful', 'REST es un estilo arquitectónico...', 1, true),
+ ('RESTful APIs', 'REST is an architectural style...', 1, true),
 
- ('Manejo de errores en Express', 'El manejo apropiado de errores...', 3, false),
+ ('Error handling in Express', 'Handling errors properly...', 3, false),
 
- ('Async/Await explicado', 'Las promesas simplifican el código asíncrono...', 1, false);
+ ('Async/await explained', 'Promises simplify asynchronous code...', 1, false);
 
 INSERT INTO comments (post_id, author_id, content)
 VALUES
-(1, 1, 'Excelente artículo sobre Node.js'),
-(1, 2, 'Muy buen contenido, gracias!'),
-(2, 3, 'Esto me ayudó a entender SQL mejor'),
-(1, 2, 'Este es un comentario de prueba desde POST'),
-(1, 1, 'Comentario desde Swagger');
+(1, 1, 'Great article about Node.js'),
+(1, 2, 'Very useful, thank you!'),
+(2, 3, 'This helped me understand SQL better'),
+(1, 2, 'Looking forward to the next one'),
+(1, 1, 'Clear and easy to follow');

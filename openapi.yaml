@@ -3,10 +3,10 @@ openapi: 3.0.0
 info:
   title: Full Stack REST API
   version: 1.0.0
-  description: REST API built with Node.js, Express and PostgreSQL featuring CRUD operations, relational database design, OpenAPI documentation, automated testing and cloud deployment.
+  description: REST API built with Node.js, Express and PostgreSQL featuring CRUD operations, relational database design, OpenAPI documentation, and automated tests.
 
 servers:
-  - url: https://proyectom2katherinevasquez-production.up.railway.app
+  - url: /
 
 paths:
 
@@ -15,21 +15,21 @@ paths:
   # =========================
   /authors:
     get:
-      summary: Obtener todos los autores
+      summary: List all authors
       responses:
         "200":
-          description: Lista de autores
+          description: List of authors
           content:
             application/json:
               example:
                 - id: 1
                   name: Ana García
-                  email: ana@email.com
-                  bio: Escritora técnica
+                  email: ana@example.com
+                  bio: Technical writer
                   created_at: "2026-05-18T20:50:08.697Z"
 
     post:
-      summary: Crear un autor
+      summary: Create an author
       requestBody:
         required: true
         content:
@@ -48,11 +48,11 @@ paths:
                 - email
       responses:
         "201":
-          description: Autor creado
+          description: Author created
 
   /authors/{id}:
     get:
-      summary: Obtener autor por ID
+      summary: Get an author by ID
       parameters:
         - name: id
           in: path
@@ -61,9 +61,9 @@ paths:
             type: integer
       responses:
         "200":
-          description: Autor encontrado
+          description: Author found
         "404":
-          description: Autor no encontrado
+          description: Author not found
 
     put:
       summary: Actualizar autor
@@ -88,9 +88,9 @@ paths:
                   type: string
       responses:
         "200":
-          description: Autor actualizado
+          description: Author updated
         "404":
-          description: Autor no encontrado
+          description: Author not found
 
     delete:
       summary: Eliminar autor
@@ -102,29 +102,29 @@ paths:
             type: integer
       responses:
         "204":
-          description: Autor eliminado
+          description: Author deleted
 
   # =========================
   # POSTS
   # =========================
   /posts:
     get:
-      summary: Obtener todos los posts
+      summary: List all posts
       responses:
         "200":
-          description: Lista de posts
+          description: List of posts
           content:
             application/json:
               example:
                 - id: 1
-                  title: Introducción a Node.js
-                  content: Contenido del post
+                  title: Introduction to Node.js
+                  content: Post content
                   published: true
                   created_at: "2026-05-18T20:50:08.697Z"
                   author_name: Ana García
 
     post:
-      summary: Crear un post
+      summary: Create a post
       requestBody:
         required: true
         content:
@@ -146,11 +146,11 @@ paths:
                 - author_id
       responses:
         "201":
-          description: Post creado
+          description: Post created
 
   /posts/{id}:
     get:
-      summary: Obtener post por ID
+      summary: Get a post by ID
       parameters:
         - name: id
           in: path
@@ -159,9 +159,9 @@ paths:
             type: integer
       responses:
         "200":
-          description: Post encontrado
+          description: Post found
         "404":
-          description: Post no encontrado
+          description: Post not found
 
     put:
       summary: Actualizar post
@@ -188,19 +188,19 @@ paths:
                   type: boolean
       responses:
         "200":
-          description: Post actualizado
+          description: Post updated
         "404":
-          description: Post no encontrado
+          description: Post not found
 
     delete:
       summary: Eliminar post
       responses:
         "204":
-          description: Post eliminado
+          description: Post deleted
 
   /posts/author/{authorId}:
     get:
-      summary: Obtener posts por autor
+      summary: List an author's posts
       parameters:
         - name: authorId
           in: path
@@ -209,25 +209,25 @@ paths:
             type: integer
       responses:
         "200":
-          description: Lista de posts del autor
+          description: List of the author's posts
 
   # =========================
   # COMMENTS
   # =========================
   /comments:
     get:
-      summary: Obtener todos los comentarios
+      summary: List all comments
       responses:
         "200":
-          description: Lista de comentarios
+          description: List of comments
           content:
             application/json:
               example:
                 - id: 1
-                  content: Excelente artículo sobre Node.js
+                  content: Great article about Node.js
                   created_at: "2026-05-18T20:50:08.697Z"
                   author_name: Ana García
-                  post_title: Introducción a Node.js
+                  post_title: Introduction to Node.js
 
     post:
       summary: Crear comentario
@@ -250,11 +250,11 @@ paths:
                 - content
       responses:
         "201":
-          description: Comentario creado
+          description: Comment created
 
   /comments/post/{postId}:
     get:
-      summary: Obtener comentarios por post
+      summary: List a post's comments
       parameters:
         - name: postId
           in: path
@@ -263,4 +263,4 @@ paths:
             type: integer
       responses:
         "200":
-          description: Lista de comentarios del post
+          description: List of the post's comments

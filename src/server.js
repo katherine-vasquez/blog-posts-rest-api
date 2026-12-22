@@ -5,12 +5,12 @@ const pool = require("./db/config");
 
 const PORT = process.env.PORT || 3000;
 
-pool.connect()
-  .then(() => console.log("🟢 PostgreSQL conectado correctamente"))
-  .catch((err) => console.error("🔴 Error DB:", err));
+pool.query("SELECT 1")
+  .then(() => console.log("🟢 PostgreSQL connected"))
+  .catch((err) => console.error("Database error:", err));
 
 app.get("/", (req, res) => {
-  res.send("🚀 API funcionando correctamente");
+  res.send("🚀 API is running");
 });
 
 app.listen(PORT, () => {

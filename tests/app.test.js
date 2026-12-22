@@ -43,7 +43,7 @@ describe("AUTHORS API", () => {
     });
 
     expect(res.statusCode).toBe(400);
-    expect(res.body.message).toBe("Name y email son obligatorios");
+    expect(res.body.message).toBe("name and email are required");
   });
 
   // =========================
@@ -58,7 +58,7 @@ describe("AUTHORS API", () => {
     });
 
     expect(res.statusCode).toBe(400);
-    expect(res.body.message).toBe("El email ya existe");
+    expect(res.body.message).toBe("Email already exists");
   });
 
   // =========================
@@ -67,30 +67,30 @@ describe("AUTHORS API", () => {
 
     test("PUT /authors/:id should update author", async () => {
 
-    // crear autor
+    // create author
     const createRes = await request(app)
       .post("/authors")
       .send({
-        name: "Autor Update",
+        name: "Author Update",
         email: `update_${Date.now()}@mail.com`,
-        bio: "bio original"
+        bio: "original bio"
       });
 
     const authorId = createRes.body.id;
 
-    // actualizar
+    // update
     const res = await request(app)
       .put(`/authors/${authorId}`)
       .send({
-        name: "Autor Actualizado",
+        name: "Author Updated",
         email: `updated_${Date.now()}@mail.com`,
-        bio: "bio actualizada"
+        bio: "updated bio"
       });
 
     expect(res.statusCode).toBe(200);
 
     expect(res.body.name)
-      .toBe("Autor Actualizado");
+      .toBe("Author Updated");
 
   });
 
@@ -99,18 +99,18 @@ describe("AUTHORS API", () => {
   // =========================
   test("DELETE /authors/:id should delete author", async () => {
 
-    // crear autor
+    // create author
     const createRes = await request(app)
       .post("/authors")
       .send({
-        name: "Autor Delete",
+        name: "Author Delete",
         email: `delete_${Date.now()}@mail.com`,
         bio: "delete test"
       });
 
     const authorId = createRes.body.id;
 
-    // eliminar
+    // delete
     const res = await request(app)
       .delete(`/authors/${authorId}`);
 
@@ -173,7 +173,7 @@ test("GET /posts/author/:id should return posts by author", async () => {
 test("POST /posts should create a post and return 201", async () => {
   const res = await request(app).post("/posts").send({
     title: "Test Post",
-    content: "Contenido del test post",
+    content: "Test post content",
     author_id: 1,
     published: true
   });
@@ -200,24 +200,24 @@ test("POST /posts should return 400 if missing fields", async () => {
   // =========================
   test("PUT /posts/:id should update post", async () => {
 
-    // crear post
+    // create post
     const createRes = await request(app)
       .post("/posts")
       .send({
         title: "Post Original",
-        content: "contenido original",
+        content: "original content",
         author_id: 1,
         published: true
       });
 
     const postId = createRes.body.id;
 
-    // actualizar
+    // update
     const res = await request(app)
       .put(`/posts/${postId}`)
       .send({
-        title: "Post Actualizado",
-        content: "contenido actualizado",
+        title: "Post Updated",
+        content: "updated content",
         author_id: 1,
         published: false
       });
@@ -225,7 +225,7 @@ test("POST /posts should return 400 if missing fields", async () => {
     expect(res.statusCode).toBe(200);
 
     expect(res.body.title)
-      .toBe("Post Actualizado");
+      .toBe("Post Updated");
 
   });
 
@@ -234,19 +234,19 @@ test("POST /posts should return 400 if missing fields", async () => {
   // =========================
   test("DELETE /posts/:id should delete post", async () => {
 
-    // crear post
+    // create post
     const createRes = await request(app)
       .post("/posts")
       .send({
         title: "Post Delete",
-        content: "contenido delete",
+        content: "content to delete",
         author_id: 1,
         published: true
       });
 
     const postId = createRes.body.id;
 
-    // eliminar
+    // delete
     const res = await request(app)
       .delete(`/posts/${postId}`);
 
@@ -296,12 +296,12 @@ describe("COMMENTS API", () => {
       .send({
         post_id: 1,
         author_id: 1,
-        content: "Comentario de test automatizado"
+        content: "Automated test comment"
       });
 
     expect(res.statusCode).toBe(201);
     expect(res.body).toHaveProperty("id");
-    expect(res.body.content).toBe("Comentario de test automatizado");
+    expect(res.body.content).toBe("Automated test comment");
   });
 
   // =========================
@@ -316,8 +316,50 @@ describe("COMMENTS API", () => {
 
     expect(res.statusCode).toBe(400);
     expect(res.body.message).toBe(
-      "post_id, author_id y content son obligatorios"
+      "post_id, author_id and content are required"
     );
   });
 
+});
+
+// ======================================================
+// INVALID INPUT
+// ======================================================
+describe("INVALID INPUT", () => {
+  test("a non-numeric id should return 400", async () => {
+    const res = await request(app).get("/authors/abc");
+    expect(res.statusCode).toBe(400);
+  });
+
+  test("an unknown id should return 404", async () => {
+    const res = await request(app).get("/authors/999999");
+    expect(res.statusCode).toBe(404);
+  });
+
+  test("a comment on a missing post should return 400", async () => {
+    const res = await request(app)
+      .post("/comments")
+      .send({ post_id: 999999, author_id: 1, content: "x" });
+    expect(res.statusCode).toBe(400);
+    expect(res.body.message).toBe("The referenced author or post does not exist");
+  });
+
+  test("a request without a body should return 400", async () => {
+    const res = await request(app).post("/posts");
+    expect(res.statusCode).toBe(400);
+  });
+
+  test("a partial post update should keep the other fields", async () => {
+    const created = await request(app)
+      .post("/posts")
+      .send({ title: "Before", content: "Same content", author_id: 1 });
+    expect(created.body.published).toBe(false);
+
+    const res = await request(app)
+      .put(`/posts/${created.body.id}`)
+      .send({ title: "After" });
+    expect(res.statusCode).toBe(200);
+    expect(res.body.title).toBe("After");
+    expect(res.body.content).toBe("Same content");
+  });
 });
